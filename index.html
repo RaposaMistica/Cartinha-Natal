@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Natal ❤️</title>
+
+  <style>
+    body {
+      background: linear-gradient(to bottom, #ffefef, #ffffff);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      max-width: 700px;
+      margin: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      color: #c0392b;
+    }
+
+    .photos img {
+      width: 100%;
+      max-width: 250px;
+      border-radius: 15px;
+      margin: 10px;
+    }
+
+    button {
+      background: #c0392b;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      font-size: 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: #a93226;
+    }
+
+    .message {
+      display: none;
+      margin-top: 25px;
+      font-size: 18px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Música -->
+  <audio autoplay loop="0.07">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Feliz Natal, minha gatinha 🎄❤️</h1>
+
+    <!-- Fotos -->
+    <div class="photos">
+      <img src="foto1.jpg" alt="Nossa foto">
+      <img src="foto2.jpg" alt="Nossa foto">
+      <img src="foto3.jpg" alt="Nossa foto">
+    </div>
+
+    <!-- Botão -->
+    <button onclick="mostrarMensagem()">
+      Clique aqui princesa 💌
+    </button>
+
+    <!-- Mensagem escondida -->
+    <div class="message" id="mensagem">
+      <p>
+        Aqui vai uma cartinha, única e exclusiva pra vc 💖<br><br>
+        Oi princesa, sei que é seu primeiro natal sem sua mãe.<br>
+        Mas eu vou te ajudar com oq for preciso minha gatinha,<br>
+        Eu quero passar esse dia com vc, e vc feliz cmg.<br>
+        Esse é o primeiro natal juntos, o primeiro de muitos.
+      </p>
+
+      <p>
+        Com todo meu amor,<br>
+        <strong>Briar ❤️</strong>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function mostrarMensagem() {
+      document.getElementById("mensagem").style.display = "block";
+    }
+  </script>
+<style>
+  .float {
+    position: fixed;
+    top: -50px;
+    font-size: 64px;
+    animation: cair linear forwards;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  @keyframes cair {
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const emojis = ["🎄", "❄️", "❤️"];
+
+  function criarElemento() {
+    const span = document.createElement("span");
+    span.classList.add("float");
+    span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+    span.style.left = Math.random() * window.innerWidth + "px";
+    span.style.animationDuration = (2 + Math.random() * 2) + "s";
+    span.style.opacity = Math.random();
+
+    document.body.appendChild(span);
+
+    setTimeout(() => {
+      span.remove();
+    }, 10000);
+  }
+
+  setInterval(criarElemento, 100);
+</script>
+<!-- ===== ANIMAÇÕES ===== -->
+
+<style>
+  .float {
+    position: fixed;
+    top: -50px;
+    animation: cair linear forwards;
+    pointer-events: none;
+  }
+
+  .neve {
+    font-size: 40px;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  .coracao {
+    font-size: 50px;
+    z-index: 2;
+  }
+
+  @keyframes cair {
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  // Função que cria neve e corações caindo
+  function criarElemento() {
+    const span = document.createElement("span");
+
+    if (Math.random() < 0.6) {
+      span.innerText = "❄️";       // 60% de chance de ser neve
+      span.className = "float neve";
+    } else {
+      span.innerText = "❤️";       // 40% de chance de ser coração
+      span.className = "float coracao";
+    }
+
+    // Posição horizontal aleatória
+    span.style.left = Math.random() * window.innerWidth + "px";
+    // Duração da animação aleatória (velocidade de queda)
+    span.style.animationDuration = (2 + Math.random() * 2) + "s";
+
+    document.body.appendChild(span);
+
+    // Remove o elemento depois da animação
+    setTimeout(() => span.remove(), 5000);
+  }
+
+  // Cria um novo emoji a cada 150ms
+  setInterval(criarElemento, 150);
+
+  // Explosão de corações quando o botão é clicado
+  function explosaoDeCoracoes() {
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement("span");
+      heart.innerText = "❤️";
+      heart.style.position = "fixed";
+      heart.style.left = (window.innerWidth / 2) + "px";
+      heart.style.top = "50%";
+      heart.style.fontSize = (30 + Math.random() * 30) + "px";
+      heart.style.zIndex = 3;
+      heart.style.pointerEvents = "none";
+
+      const x = (Math.random() - 0.5) * 300; // deslocamento horizontal
+      const y = Math.random() * -300;        // deslocamento vertical
+
+      heart.animate([
+        { transform: "translate(0, 0)", opacity: 1 },
+        { transform: `translate(${x}px, ${y}px)`, opacity: 0 }
+      ], {
+        duration: 1200,
+        easing: "ease-out"
+      });
+
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1200);
+    }
+  }
+</script>
+
+</body>
+</html>
